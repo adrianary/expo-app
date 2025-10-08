@@ -1,19 +1,19 @@
-import React, { useEffect, useState } from "react";
-import { pokeApi } from "../api/api";
+import { useEffect, useState } from "react";
 
-const usePokemons = (limit = 20) => {
+export default function usePokemon(limit = 20) {
   const [pokemons, setPokemons] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchPokemons = async () => {
       try {
-        setLoading(true);
-        const response = await pokeApi.get(`/pokemon?limit=${limit}`);
-        setPokemons(response.data.results);
+        const response = await fetch(
+          `https://pokeapi.co/api/v2/pokemon?limit=${limit}`
+        );
+        const data = await response.json();
+        setPokemons(data.results); // cada pokemon tiene { name, url }
       } catch (error) {
-        setError(error);
+        console.error("Error cargando Pokémons:", error);
       } finally {
         setLoading(false);
       }
@@ -22,7 +22,5 @@ const usePokemons = (limit = 20) => {
     fetchPokemons();
   }, [limit]);
 
-  return { pokemons, loading, error };
-};
-
-export default usePokemons;
+  return { pokemons, loading };
+}

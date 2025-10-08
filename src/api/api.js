@@ -1,14 +1,9 @@
 import axios from "axios";
 
-const POKE_URL = "https://pokeapi.co/api/v2";
-const BASE_URL = "https://template-express-api.onrender.com";
+const MOVIE_URL = "https://api.tvmaze.com/";
 
-export const pokeApi = axios.create({
-  baseURL: POKE_URL,
+export const movie_api = axios.create({
+  baseURL: MOVIE_URL,
   timeout: 5000,
 });
 
-export const api = axios.create({
-  baseURL: BASE_URL,
-  timeout: 5000,
-});
